@@ -1,0 +1,82 @@
+.day-cell {
+  position: relative;
+  border: 1px solid #ccc;
+  height: 85px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+.day-cell:hover {
+  background-color: #f9f9f9;
+}
+
+.day-number {
+  font-weight: bold;
+  margin-bottom: 4px;
+  margin-right: auto;
+}
+
+/* Hover + Button */
+.add-event-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  border: none;
+  background-color: #2196f3;
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  font-size: 16px;
+  line-height: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.add-event-btn:hover {
+  background-color: #1976d2;
+}
+
+.day-cell:hover .add-event-btn {
+  opacity: 1;
+}
+
+/* Events-Liste */
+.events {
+  margin-top: 4px;
+  display: block;
+  flex-direction: column;
+  overflow: hidden;
+  overflow-y: auto;
+  height: 100px;
+  scrollbar-width: none;
+}
+
+/* Einzelnes Event */
+.event-item {
+  display: flex;
+  background-color: #2196f3;
+  color: #fff;
+  padding: 2px 4px;
+  font-size: 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: fit-content;
+  margin-top: 1px;
+  user-select: none;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.event-item:hover {
+  background-color: #1976d2;
+}

@@ -1,0 +1,234 @@
+.settings-backdrop {
+    position: fixed;
+    inset: 0;
+    background: #0004;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000
+}
+
+.settings-dialog {
+    background: #fff;
+    min-width: 760px;
+    width: fit-content;
+    max-width: unset;
+    padding: 16px;
+    height: 70%;
+    border-radius: 8px;
+}
+
+.settings-body {
+    display: block;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.settings-header {
+    display: flex;
+    align-self: center;
+    justify-self: anchor-center;
+    gap: 10px;
+    text-align: center;
+    align-items: baseline;
+}
+
+.settings-header h3 {
+    margin: 0 0 12px
+}
+
+.settings-error {
+    background: #fee;
+    border: 1px solid #f99;
+    padding: 8px;
+    margin-bottom: 8px
+}
+
+.fields-list {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.list-head,
+.list-row {
+    display: grid;
+    /* Sort | Typ | Var | Label | Eingabetyp | Optionen | Pflicht | Gewicht | Alignment | Aktionen | Export */
+    grid-template-columns: 60px 80px 200px 1fr 120px 1.2fr 80px 80px 150px 90px 100px;
+    gap: 6px;
+    align-items: center;
+}
+
+.list-head {
+    background: #f7f7f7;
+    font-weight: 600;
+    padding: 8px
+}
+
+.list-row {
+    padding: 8px;
+    border-top: 1px solid #eee;
+}
+
+.list-row input[type="text"],
+.list-row input[type="number"],
+.list-row select {
+    width: 100%
+}
+
+.list-row * {
+    justify-self: center;
+}
+
+.add-btn {
+    margin: 10px
+}
+
+.settings-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px
+}
+
+.settings-footer .primary {
+    background: #2196f3;
+    color: #fff;
+    border: 0;
+    padding: 8px 12px;
+    border-radius: 6px
+}
+
+.settings-footer .primary:hover {
+    background: #1976d2;
+    color: #fff;
+    border: 0;
+    padding: 8px 12px;
+    border-radius: 6px
+}
+
+.calendar-name-input {
+    height: fit-content;
+    font-size: 15px;
+}
+
+.delete-calendar-btn {
+    background: #f44336 !important;
+    color: #fff;
+    border: 0;
+    padding: 8px 12px;
+    border-radius: 6px
+}
+
+.delete-calendar-btn:hover {
+    background: #d32f2f !important;
+    color: #fff;
+    border: 0;
+    padding: 8px 12px;
+    border-radius: 6px
+}
+
+.settings-general {
+    align-content: start;
+    justify-content: left;
+    justify-items: left;
+    margin-bottom: 10px;
+}
+
+.field {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.logo-preview {
+    max-height: 100px;
+    max-width: 200px;
+    object-fit: contain;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.block {
+    display: block;
+    align-items: start;
+    justify-content: left;
+    justify-items: left;
+    text-align: left;
+}
+
+.opt-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.opt-head,
+.opt-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1.4fr 80px;
+    gap: 8px;
+    align-items: center;
+}
+
+.opt-val {
+    width: 100px;
+}
+
+.opt-col {
+    font-size: 12px;
+    color: #444;
+}
+
+.opt-color-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.opt-colr {
+    width: 100%;
+}
+
+.opt-colr-picker {
+    width: 40px;
+    height: 28px;
+    padding: 0;
+}
+
+.opt-swatch {
+    width: 18px;
+    height: 18px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.opt-add {
+    margin-top: 6px;
+}
+
+
+/* ///////////// */
+
+.list-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.col-type,
+.col-var,
+.col-inputtype,
+.col-required,
+.col-align{
+    width: 100%;
+}
+
+
+.col-export {
+    width: min-content;
+}
+
+.col-kind {
+    text-wrap-mode: nowrap;
+}

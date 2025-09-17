@@ -1,0 +1,117 @@
+.new-event-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.new-event-dialog {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 30%;
+  max-height: 50%;
+  min-width: fit-content;
+  display: grid;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+
+}
+
+.new-event-dialog input {
+  width: -webkit-fill-available;
+  padding: 5px;
+  font-size: 1rem;
+  justify-self: center;
+}
+
+.new-event-dialog input[type="color"] {
+  width: 80px;
+  height: 40px;
+}
+
+.new-event-dialog textarea {
+  width: -webkit-fill-available;
+  min-height: 60px;
+  padding: 5px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+
+.new-event-dialog .buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.new-event-dialog button {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.xkal-field {
+  display: grid;
+}
+
+.xkal-fields {
+  height: 200px;
+  overflow-y: auto;
+}
+
+.delete-event-btn {
+  background: red;
+  margin-right: auto;
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-items: baseline;
+  align-content: center;
+  justify-content: center;
+}
+
+
+/* NewEvent.css (add) */
+.color-row {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.swatches {
+  display: flex;
+  gap: .35rem;
+  flex-wrap: wrap;
+  max-width: 340px;
+}
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  outline: none;
+}
+.swatch.active {
+  box-shadow: 0 0 0 2px #333 inset;
+  border-color: #333;
+}
+.save-color-btn {
+  padding: .35rem .5rem;
+}

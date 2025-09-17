@@ -1,0 +1,52 @@
+.optdlg-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .3);
+    display: grid;
+    place-items: center;
+    z-index: 1000;
+}
+
+.optdlg {
+    background: #fff;
+    width: 360px;
+    max-width: 92vw;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .2);
+}
+
+.optdlg h4 {
+    margin: 0 0 12px;
+}
+
+.optdlg label {
+    display: block;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.optdlg input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.optdlg-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.optdlg-actions .primary {
+    background: #0b5cff;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.small{
+    padding: 16px;
+    max-height: fit-content;
+}

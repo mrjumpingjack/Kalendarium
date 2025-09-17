@@ -1,0 +1,81 @@
+/* Container zentrieren */
+.LoginForm {
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    justify-content: center;
+    /* min-height: 80vh; */
+    background: #f5f7fa;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    max-width: 350px;
+    margin: 2rem auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Inputs */
+.LoginForm input[type="text"],
+.LoginForm input[type="password"] {
+    width: -webkit-fill-available;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.LoginForm input[type="text"]:focus,
+.LoginForm input[type="password"]:focus {
+    border-color: #0078d4;
+    box-shadow: 0 0 5px rgba(0, 120, 212, 0.3);
+    outline: none;
+}
+
+/* Button */
+.LoginForm button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background-color: #0078d4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.LoginForm button:hover {
+    background-color: #005fa3;
+    transform: translateY(-2px);
+}
+
+/* Message */
+.LoginForm p {
+    margin-top: 12px;
+    color: #d8000c;
+    /* Rot für Fehler */
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Logout Button in App */
+/* div > button {
+  margin-top: 1rem;
+  width: 120px;
+  background-color: #d9534f;
+}
+
+div > button:hover {
+  background-color: #c12e2a;
+} */
+
+/* Responsive */
+@media (max-width: 400px) {
+    .LoginForm {
+        width: 90%;
+        padding: 1.5rem;
+    }
+}

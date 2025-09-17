@@ -1,0 +1,10 @@
+{
+  "mainCaption": "Calendar",
+  "logo": "default.png",
+  "columns": [
+    { "kind": "builtin", "key": "DATE",        "title": "Datum" },
+    { "kind": "builtin", "key": "SUMMARY",     "title": "Titel" },
+    { "kind": "builtin", "key": "DESCRIPTION", "title": "Beschreibung" },
+    { "kind": "builtin", "key": "LOCATION",    "title": "Ort" }
+  ]
+}

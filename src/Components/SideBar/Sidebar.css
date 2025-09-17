@@ -1,0 +1,136 @@
+.sidebar {
+  background-color: #2c3e50;
+  color: white;
+  width: 250px;
+  transition: width 0.3s;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 20%;
+}
+
+.sidebar.closed {
+  width: 60px;
+  min-width: unset;
+}
+
+.sidebar.closed .delete-btn {
+  display: none;
+}
+
+.sidebar.closed .export-btn {
+  display: none;
+}
+
+.sidebar.closed .settings-btn {
+  display: none;
+}
+
+.sidebar.closed .link-btn {
+  display: none;
+}
+
+
+.menu-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  margin-bottom: 15px;
+  padding: 0;
+}
+
+.add-calendar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+.add-calendar:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+
+.add-calendar .icon {
+  min-width: 20px;
+  display: flex;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+hr {
+  border: 1px solid #444;
+  margin: 10px 0;
+}
+
+.calendar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.calendar-list li {
+  display: flex;
+  align-items: center;
+  padding: 5px 0;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+
+.sidebar.closed .calendar-list li .icon {
+  margin: auto;
+}
+
+.calendar-list li .icon {
+  min-width: 20px;
+  display: flex;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.calendar-list li.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.calendar-item-name {
+  max-width: 58%;
+  overflow-x: hidden;
+  text-overflow: ellipsis;
+  text-wrap-mode: nowrap;
+}
+
+
+.export-btn {
+  margin-left: auto;
+  cursor: pointer;
+}
+
+.sidebar-footer {
+  place-self: center;
+  margin-top: auto;
+  width: -webkit-fill-available;
+}
+
+.logout-btn {
+  width: -webkit-fill-available;
+  background: #f44336 !important;
+  color: #fff;
+}
