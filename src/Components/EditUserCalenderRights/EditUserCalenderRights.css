@@ -1,0 +1,67 @@
+.edit-user-calendar-rights-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.35);
+  display: grid; place-items: center;
+  z-index: 1000;
+}
+
+.edit-user-calendar-rights-modal {
+  width: min(720px, 92vw);
+  max-height: 88vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  padding: 16px 16px 12px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+}
+
+.eucr-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.eucr-close {
+  border: none; background: transparent; font-size: 24px; line-height: 1;
+  cursor: pointer; padding: 4px 8px; border-radius: 8px;
+}
+.eucr-close:hover { background: rgba(0,0,0,.06); }
+
+.eucr-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 12px; }
+.eucr-alert { background: #fdeaea; color: #b00020; padding: 10px 12px; border-radius: 10px; margin: 8px 0; }
+.eucr-loading { padding: 12px; opacity: .8; }
+
+.eucr-actions-top { display: flex; gap: 8px; margin: 8px 0 10px; }
+
+.eucr-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.eucr-item { background: #f7f7f8; padding: 10px 12px; border-radius: 10px; }
+.eucr-item input { margin-right: 8px; }
+.eucr-right { font-weight: 600; }
+
+.eucr-add { display: flex; gap: 8px; margin-top: 12px; }
+.eucr-add input {
+  flex: 1; padding: 10px 12px; border: 1px solid #ddd; border-radius: 10px; outline: none;
+}
+.eucr-add input:focus { border-color: #888; }
+
+.eucr-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+.eucr-btn {
+  border: 1px solid #d0d0d0;
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.eucr-btn:hover { background: #f2f2f3; }
+.eucr-btn.primary {
+  border-color: #2c6bed;
+  background: #2c6bed;
+  color: #fff;
+}
+.eucr-btn.primary[disabled],
+.eucr-btn[disabled] {
+  opacity: .6; cursor: not-allowed;
+}
+.eucr-btn.ghost {
+  background: transparent;
+}

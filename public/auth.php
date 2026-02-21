@@ -10,7 +10,7 @@ session_start();
 // ]);
 
 // Prüfen, ob User eingeloggt ist
-if(!isset($_SESSION['user'])) {
+if(!isset($_SESSION['username'])) {
     http_response_code(401); // Unauthorized
     echo json_encode([
         'success' => false,

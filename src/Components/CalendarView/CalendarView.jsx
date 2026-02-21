@@ -3,20 +3,25 @@ import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import DayCell from '../DayCell/DayCell';
 import './CalendarView.css';
 
+// ----------------------------
+// Helpers
+// ----------------------------
+const log = (...args) => console.log('[Kalendarium]', ...args);
+const warn = (...args) => console.warn('[Kalendarium]', ...args);
+const err = (...args) => console.error('[Kalendarium]', ...args);
+
 // Hilfsfunktion: erzeugt Monatstage + führende/trailing Platzhalter nach weekStartsOn
 function getMonthDays(year, month, weekStartsOn = 1) {
   const firstDay = new Date(year, month, 1);
   const lastDay = new Date(year, month + 1, 0);
   const days = [];
 
-  // Offset: 0=So,1=Mo → auf gewünschtes Wochenstart verschieben
   const firstWeekday = firstDay.getDay(); // 0..6 (So..Sa)
   const leading = (firstWeekday - weekStartsOn + 7) % 7;
   for (let i = 0; i < leading; i++) days.push(null);
 
   for (let d = 1; d <= lastDay.getDate(); d++) days.push(new Date(year, month, d));
 
-  // trailing auffüllen, damit volle Wochen (optional, sieht sauberer aus)
   const remainder = days.length % 7;
   if (remainder !== 0) {
     const toAdd = 7 - remainder;
@@ -27,15 +32,15 @@ function getMonthDays(year, month, weekStartsOn = 1) {
 
 // Wochentags-Köpfe passend zum Wochenstart verschieben 0=So,1=Mo
 function getWeekdayLabels(locale = 'de-DE', weekStartsOn = 1) {
-  const base = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa']; // kurz & deutsch
-  // wenn du lokalisieren willst, nutze Intl.DateTimeFormat – hier fix, wie vorher
+  const base = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
   if (weekStartsOn === 0) return base;
-  // rotate array so that Monday comes first
   return [...base.slice(1), base[0]];
 }
 
 export default function CalendarView({
   calendar,
+  canDelete,
+  canWrite,
   onAddEvent,
   onUpdateEvent,
   onDeleteCalendar,
@@ -53,7 +58,7 @@ export default function CalendarView({
   const prevMonth = () => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1));
   const nextMonth = () => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1));
 
-  console.log('Rendering CalendarView for', calendar?.name, 'weekStartsOn=', weekStartsOn);
+  log('Rendering CalendarView for', calendar?.name, 'weekStartsOn=', weekStartsOn, 'canDelete=', canDelete(calendar.id));
 
   return (
     <div className="calendar-view">
@@ -61,14 +66,19 @@ export default function CalendarView({
         <button onClick={prevMonth}><FaChevronLeft /></button>
         <h2>{calendar.name} – {monthName}</h2>
         <button onClick={nextMonth}><FaChevronRight /></button>
-        <button
-          className="delete-calendar-btn"
-          onClick={() => {
-            if (confirm(`Kalender "${calendar.name}" wirklich löschen?`)) onDeleteCalendar(calendar.id);
-          }}
-        >
-          Kalender löschen
-        </button>
+
+        {canDelete(calendar.id) && (
+          <button
+            className="delete-calendar-btn"
+            onClick={() => {
+              if (confirm(`Kalender "${calendar.name}" wirklich löschen?`)) {
+                onDeleteCalendar(calendar.id);
+              }
+            }}
+          >
+            Kalender löschen
+          </button>
+        )}
       </div>
 
       <div className="calendar-grid">
@@ -79,6 +89,7 @@ export default function CalendarView({
           <DayCell
             key={index}
             date={day}
+            canWrite={canWrite}
             calendar={calendar}
             events={calendar.events || []}
             onAddEvent={(ev) => onAddEvent(ev)}

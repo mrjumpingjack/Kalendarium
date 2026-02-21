@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useState, useEffect, useMemo } from 'react';
 import './App.css';
 import Config from './Config';
 
@@ -6,12 +6,19 @@ import Sidebar from './Components/SideBar/SideBar';
 import CalendarView from './Components/CalendarView/CalendarView';
 import CalendarSettings from './Components/CalendarSettings/CalendarSettings';
 import CalendarInfoBox from './Components/CalendarInfoBox/CalendarInfoBox';
+import CalenderExportDialog from './Components/CalenderExportDialog/CalenderExportDialog';
 
 function App() {
   // --- UI State ---
   const [isMenuOpen, setIsMenuOpen] = useState(true);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isInfoBoxOpen, setIsInfoBoxOpen] = useState(false);
+  const [isExportDialogOpen, setIsExportDialogOpen] = useState(false);
+
+  // --- User State ---
+  const [userRights, setUserRights] = useState(null);
+  const [currentUser, setCurrentUser] = useState('');
+
 
   // --- Daten State ---
   const [calendars, setCalendars] = useState([]);
@@ -29,8 +36,30 @@ function App() {
   // ----------------------------
   useEffect(() => {
     loadCalendars();
+    loadUserRights();
   }, []);
 
+  useEffect(() => {
+    loadCalendars();
+  }, [userRights]);
+
+  const loadUserRights = () => {
+    log('Loading user info… (GET /getUser.php)');
+    fetch('/getUser.php')
+      .then(res => {
+        log('Response /getUser.php:', res.status, res.statusText);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(data => {
+        log('Loaded user data:', data);
+        setUserRights(data.rights || null);
+        const name = data?.username ?? '';
+        setCurrentUser(name);
+        console.log('[Kalendarium] Userdata set to:', { rights: data.rights, username: name });
+      })
+      .catch(e => err('loadUser failed:', e));
+  };
 
   const loadCalendars = (selectCalendarID) => {
     console.log('[Kalendarium] loadCalendars called, selectCalendarID=', selectCalendarID);
@@ -48,7 +77,7 @@ function App() {
         // Safety: Struktur normalisieren
         const normalized = Array.isArray(data)
           ? data.map(c => ({
-            id: c.id ?? c.id ?? Date.now().toString(16),
+            id: c.id ?? Date.now().toString(16),
             name: c.name ?? 'Unbenannt',
             events: Array.isArray(c.events) ? c.events : []
           }))
@@ -64,21 +93,16 @@ function App() {
         }
       })
       .catch(e => err('load_calendars failed:', e));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   };
-
-
-
 
   // ----------------------------
   // Speichern eines Kalenders
   // ----------------------------
   const saveCalendar = (calendar) => {
-    // nur vollständige Events senden & Strings normalisieren
     const cleaned = {
       ...calendar,
       events: (calendar.events || [])
-        .filter(e => e && e.start && e.end) // unvollständige Events raus
+        .filter(e => e && e.start && e.end)
         .map(e => ({
           ...e,
           title: e.title ?? '',
@@ -113,7 +137,6 @@ function App() {
   // ----------------------------
   // Aktionen
   // ----------------------------
-
   useEffect(() => {
     if (selectedCalendar) {
       const fresh = calendars.find(c => c.id === selectedCalendar.id);
@@ -122,8 +145,6 @@ function App() {
       setSelectedCalendar(calendars[0]);
     }
   }, [calendars]); // <- wichtig
-
-
 
   const toggleMenu = () => {
     setIsMenuOpen(v => !v);
@@ -150,8 +171,6 @@ function App() {
       .catch(e => err('logout failed:', e));
   };
 
-
-
   const addCalendar = () => {
     const name = prompt('Name des neuen Kalenders:');
     const id = Date.now().toString(16);
@@ -164,7 +183,6 @@ function App() {
     const newCalendar = { id: id, name: name, events: [] };
     console.log('[Kalendarium] Adding calendar:', newCalendar);
 
-    // 1) Lokal in den State
     setCalendars(prev => {
       const next = [...prev, newCalendar];
       console.log('[Kalendarium] Calendars after add:', next);
@@ -173,11 +191,10 @@ function App() {
     setSelectedCalendar(newCalendar);
     console.log('[Kalendarium] Selected calendar →', newCalendar.id);
 
-    // 2) Sofort .ics auf dem Server erzeugen
     fetch('/save_calendar.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id, name, events: [] }) // leere Events sind ok
+      body: JSON.stringify({ id, name, events: [] })
     })
       .then(r => {
         console.log('[Kalendarium] Response /save_calendar.php (create):', r.status, r.statusText);
@@ -187,16 +204,12 @@ function App() {
       .then(j => {
         console.log('[Kalendarium] Created ICS:', j);
         if (!j.ok) throw new Error(j.error || 'Save failed');
-
         createCalendarConfig(id, name);
-
       })
       .catch(e => console.error('[Kalendarium] create calendar failed:', e));
   };
 
-
   const createCalendarConfig = (id, name) => {
-
     const BUILTIN_COLUMNS = [
       { kind: 'builtin', key: 'DATE', title: 'Datum', export: true },
       { kind: 'builtin', key: 'SUMMARY', title: 'Titel', merge: false, export: true },
@@ -204,8 +217,7 @@ function App() {
       { kind: 'builtin', key: 'LOCATION', title: 'Ort', merge: false, export: true },
     ];
 
-    const EXPORTSETTINGS =
-    {
+    const EXPORTSETTINGS = {
       Name: name,
       ID: id,
       Logo: "default.png",
@@ -227,15 +239,9 @@ function App() {
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(j => {
         if (!j.ok) throw new Error(j.error || 'Save failed');
-        // onSaved && onSaved(cfg);
-        // onClose && onClose();
       })
       .catch(e => console.log(e.message));
   };
-
-
-
-
 
   const selectCalendar = (calendar) => {
     setSelectedCalendar(calendar);
@@ -254,8 +260,6 @@ function App() {
       log('Deleted selected calendar → selection cleared');
     }
 
-
-    // hier einen serverseitigen delete_endpoint aufrufen
     fetch('/delete_calendar.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -264,16 +268,22 @@ function App() {
       .then(r => r.json())
       .then(console.log)
       .catch(console.error);
-
   };
 
   const handleExportCalendar = (id) => {
     const cal = calendars.find(c => c.id === id);
     if (!cal) return;
+
+    selectCalendar(cal);
+    setIsExportDialogOpen(true);
+
+  };
+
+  const onExportCalender = ({ calendar, startDate, endDate }) => {
     fetch('/export_calendar.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: cal.id, name: cal.name }) // <-- name mitsenden
+      body: JSON.stringify({ id: calendar.id, name: calendar.name, startDate: startDate, endDate: endDate })
     })
       .then(r => r.json())
       .then(j => {
@@ -281,15 +291,13 @@ function App() {
         window.open('/' + j.file, '_blank');
       })
       .catch(console.error);
+
   };
 
   const handleDisplayLink = () => {
     setIsInfoBoxOpen(true);
   };
 
-
-
-  // Ein Event im aktuell ausgewählten Kalender hinzufügen
   const handleAddEvent = (calendarId, event) => {
     log('Add event to calendar:', calendarId, 'event:', event);
 
@@ -300,32 +308,26 @@ function App() {
           : cal
       );
 
-      // frisch aktualisierte Version aus next holen
       const updated = next.find(c => c.id === calendarId);
       log('Calendar after add (in-memory):', updated);
 
-      // selection synchronisieren
       if (selectedCalendar?.id === calendarId) {
         setSelectedCalendar(updated);
         log('Selected calendar updated (after add).');
       }
 
-      // sofort speichern (mit frisch berechnetem Objekt)
       saveCalendar(updated);
 
       return next;
     });
   };
 
-
   const handleUpdateEvent = (calendarId, updatedEvent) => {
-
     console.log('Update event in calendar:', calendarId, 'event:', updatedEvent);
 
     setCalendars(prev => {
       const next = prev.map(cal => {
-        if (cal.id !== calendarId)
-          return cal;
+        if (cal.id !== calendarId) return cal;
 
         const events = [...(cal.events || [])];
         const eventIndex = events.findIndex(ev => ev.id === updatedEvent.id);
@@ -333,13 +335,12 @@ function App() {
         console.log('Found event index:', eventIndex, 'in events:', events);
 
         if (eventIndex !== -1) {
-          events[eventIndex] = updatedEvent; // ersetzen
+          events[eventIndex] = updatedEvent;
           console.log('Updated event');
         } else {
           console.warn('Event to update not found');
         }
 
-        //check if start and end are null and remove event from array
         if (!updatedEvent.start && !updatedEvent.end) {
           events.splice(eventIndex, 1);
           console.log('Removed event with null start and end');
@@ -351,8 +352,6 @@ function App() {
 
       if (selectedCalendar?.id === calendarId) setSelectedCalendar(updatedCal);
 
-
-      // sofort speichern
       saveCalendar(updatedCal);
 
       console.log('[Kalendarium] Calendar after update (in-memory):', updatedCal);
@@ -367,6 +366,29 @@ function App() {
     setSelectedCalendar(cal);
     setIsSettingsOpen(true);
   };
+
+  // einmalige Helper
+  function getCan(action, rights, calendarId, username) {
+    if (!rights || !calendarId) return false;
+    const r1 = rights?.[calendarId]?.[action];
+    const r2 = username ? rights?.[calendarId]?.[username]?.[action] : undefined;
+    const r3 = username ? rights?.[username]?.[calendarId]?.[action] : undefined;
+    const r4 = rights?.[action];
+    return !!(r1 ?? r2 ?? r3 ?? r4);
+  }
+
+  // universelle Prüffunktion (optional calendarId; default: ausgewählter)
+  const can = useCallback(
+    (action, id = selectedCalendar?.id) => getCan(action, userRights, id, currentUser),
+    [userRights, currentUser, selectedCalendar?.id]
+  );
+
+  // Funktionen für beliebige IDs:
+  const canReadFor = useCallback((id) => can('read', id), [can]);
+  const canWriteFor = useCallback((id) => can('write', id), [can]);
+  const canDeleteFor = useCallback((id) => can('delete', id), [can]);
+
+
 
   // ----------------------------
   // Render
@@ -385,25 +407,26 @@ function App() {
         isOpen={isMenuOpen}
         toggleMenu={toggleMenu}
         onLogout={handleLogOut}
-      />
 
+        canDelete={canDeleteFor}
+        canRead={canReadFor}
+        canWrite={canWriteFor}
+      />
 
       {isSettingsOpen && (
         <CalendarSettings
           calendarid={selectedCalendar.id}
+          currentUsername={currentUser}
           onClose={(calendarid, calendarName) => {
             setIsSettingsOpen(false);
             if (!calendarid) return;
-
             const newCalendar = { ...selectedCalendar, id: calendarid, name: calendarName };
             setSelectedCalendar(newCalendar);
-
-            console.log("CalendarSettings onClose:", newCalendar);
             saveCalendar(newCalendar);
             loadCalendars(calendarid);
           }}
-          onSaved={(cfg) => {
-            console.log('CalendarSettings onSaved:', cfg);
+          onSaved={() => {
+            loadUserRights();
           }}
         />
       )}
@@ -416,17 +439,27 @@ function App() {
       )}
 
 
+      {isExportDialogOpen && (
+        <CalenderExportDialog
+          calendar={selectedCalendar}
+          onClose={() => setIsExportDialogOpen(false)}
+          onExport={onExportCalender}
+        />
+      )}
+
       <div className="main">
         {selectedCalendar ? (
           <CalendarView
             key={selectedCalendar.id}
             calendar={selectedCalendar}
+            canDelete={canDeleteFor}
+            canWrite={canWriteFor}
+            canRead={canReadFor}
             onDeleteCalendar={(id) => {
               log('Delete from CalendarView request:', id);
               handleDeleteCalendar(id);
             }}
             onUpdateEvent={(calendarId, event) => handleUpdateEvent(calendarId, event)}
-
             onAddEvent={(event) => {
               log('onAddEvent from CalendarView:', event);
               if (!selectedCalendar?.id) {

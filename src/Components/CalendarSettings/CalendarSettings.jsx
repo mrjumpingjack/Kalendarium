@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from 'react';
 import './CalendarSettings.css';
 
 import OptionsDialog from '../OptionsDialog/OptionsDialog.jsx';
+import EditUserCalenderRights from '../EditUserCalenderRights/EditUserCalenderRights.jsx';
 
 const BUILTIN_COLUMNS = [
   { kind: 'builtin', key: 'DATE', title: 'Datum', merge: false, export: true },
@@ -20,7 +21,7 @@ const normalizeColor = (c) => {
 };
 
 
-export default function CalendarSettings({ calendarid, onClose, onSaved }) {
+export default function CalendarSettings({ calendarid, onClose, onSaved, currentUsername }) {
   const [loading, setLoading] = useState(true);
   const [cfg, setCfg] = useState(DEFAULT_CONFIG);
   const [exportSettings, setExportSettings] = useState({});
@@ -28,6 +29,8 @@ export default function CalendarSettings({ calendarid, onClose, onSaved }) {
   const [showOptionsDialog, setShowOptionsDialog] = useState(false);
   const [optionsIdx, setOptionsIdx] = useState(null);
   const [err, setErr] = useState(null);
+
+  const [showEditRights, setShowEditRights] = useState(false);
 
   // Logo preview
   const logoUrl = exportSettings.Logo ? `/logos/${exportSettings.Logo}` : null;
@@ -278,6 +281,12 @@ export default function CalendarSettings({ calendarid, onClose, onSaved }) {
                     onChange={e => setExportSettings(prev => ({ ...prev, FooterText: e.target.value }))}
                   />
                 </div>
+
+
+                <button className="primary" onClick={() => setShowEditRights(true)}>Rechte bearbeiten</button>
+
+
+
               </div>
 
               <h4>Datenfelder</h4>
@@ -422,8 +431,19 @@ export default function CalendarSettings({ calendarid, onClose, onSaved }) {
                 }}
               />
 
-
-
+              {showEditRights && (
+                <EditUserCalenderRights
+                  calendarid={calendarid}
+                  currentUsername={currentUsername}     // <-- weiterreichen
+                  onSaved={() => {                      // <-- App informieren
+                    onSaved?.();
+                    setShowEditRights(false);
+                  }}
+                // onClose={() => {
+                //   onClose?.(calendarid);              // oder nur schließen, je nach Logik
+                // }}
+                />
+              )}
             </>
           )}
         </div>

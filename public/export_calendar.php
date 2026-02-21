@@ -222,7 +222,7 @@ function toIsoUtc($raw)
     return $ts ? gmdate('c', $ts) : null;
 }
 
-function loadIcsEvents($file)
+function loadIcsEvents($file, $startDate = null, $endDate = null)
 {
     if (!is_file($file))
         return [];
@@ -315,6 +315,20 @@ function loadIcsEvents($file)
                 }
                 break;
         }
+    }
+
+    // Filter by date range
+    if ($startDate || $endDate) {
+        $events = array_filter($events, function ($ev) use ($startDate, $endDate) {
+            if (empty($ev['start']))
+                return false;
+            $evStart = strtotime($ev['start']);
+            if ($startDate && $evStart < strtotime($startDate . ' 00:00:00'))
+                return false;
+            if ($endDate && $evStart > strtotime($endDate . ' 23:59:59'))
+                return false;
+            return true;
+        });
     }
 
     usort($events, fn($a, $b) => strcmp($a['start'] ?? '', $b['start'] ?? ''));
@@ -1102,7 +1116,14 @@ $computeSelectMergeRuns = function(array $columns, array $events) use ($getCellV
 
 
 
-
+function safeDate($s): ?string {
+    try {
+        $d = new DateTime($s);
+        return $d->format('Y-m-d');
+    } catch (Exception $e) {
+        return null;
+    }
+}
 
 
 
@@ -1121,6 +1142,8 @@ try {
     $id = isset($body['id']) ? safeId($body['id']) : null;
     $name = isset($body['name']) ? safeId($body['name']) : null;
 
+    $startDate = isset($body['startDate']) ? safeDate($body['startDate']) : null;
+    $endDate = isset($body['endDate']) ? safeDate($body['endDate']) : null;
 
     // Config laden
     $config = [];
@@ -1149,8 +1172,10 @@ try {
         throw new Exception('Calendar ICS not found (by name or id)');
 
     // Events
-    $events = loadIcsEvents($icsFile);
+    $events = loadIcsEvents($icsFile, $startDate, $endDate);
     log_line('icsFile', $icsFile);
+    log_line('startDate', $startDate);
+    log_line('endDate', $endDate);
     log_line('event_count', count($events));
     log_line('first_event', $events[0] ?? null);
 

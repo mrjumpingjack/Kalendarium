@@ -1,0 +1,64 @@
+.calendar-export-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.calendar-export-dialog {
+    background: #fff;
+    min-width: 400px;
+    width: fit-content;
+    max-width: 90vw;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#date-picker-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+#date-picker-container > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#date-picker-container label {
+    font-weight: 500;
+    color: #333;
+}
+
+#date-picker-container input[type="date"] {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.calendar-export-dialog button {
+    background-color: #2196f3;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.calendar-export-dialog button:hover {
+     background-color: #005fa3;
+}
+
+.calendar-export-dialog h2 {
+    margin-top: 0;
+    color: #333;
+}

@@ -134,3 +134,7 @@ hr {
   background: #f44336 !important;
   color: #fff;
 }
+
+.logout-btn:hover {
+  background: #d32f2f !important;
+}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import './DayCell.css';
 import NewEvent from '../NewEvent/NewEvent';
 
-export default function DayCell({ date, events, onAddEvent, calendar, onUpdateEvent }) {
+export default function DayCell({ date, events, onAddEvent, calendar, onUpdateEvent, canWrite }) {
     const [hover, setHover] = useState(false);
     const [showDialog, setShowDialog] = useState(false);
     const [editingEvent, setEditingEvent] = useState(null);
@@ -40,9 +40,14 @@ export default function DayCell({ date, events, onAddEvent, calendar, onUpdateEv
     // console.log('Calendar:', calendar);
 
     const handleAddEvent = (event) => {
+
+        if (!canWrite(calendar.id)) return;
+
         onAddEvent(event);
     };
     const handleUpdate = (updatedEvent) => {
+        if (!canWrite(calendar.id)) return;
+        
         onUpdateEvent(calendar.id, updatedEvent);
     };
 
@@ -55,7 +60,7 @@ export default function DayCell({ date, events, onAddEvent, calendar, onUpdateEv
         >
             {date ? <div className="day-number">{date.getDate()}</div> : <div>&nbsp;</div>}
 
-            {hover && date && (
+            {canWrite(calendar.id) && hover && date && (
                 <button className="add-event-btn" onClick={() => setShowDialog(true)}>+</button>
             )}
 
@@ -63,7 +68,6 @@ export default function DayCell({ date, events, onAddEvent, calendar, onUpdateEv
                 console.log('Opening NewEvent dialog for date', calendar),
                 <NewEvent
                     calendarId={calendar.id}
-                    // calendarConfig={calendar.config}
                     date={date}
                     onClose={() => { setShowDialog(false); setEditingEvent(null); }}
                     onSave={editingEvent ? handleUpdate : handleAddEvent}
@@ -74,7 +78,11 @@ export default function DayCell({ date, events, onAddEvent, calendar, onUpdateEv
 
             <div className="events">
                 {dayEvents.map((e) => (
-                    <div key={e.id} onClick={() => {setShowDialog(true); setEditingEvent(e);}} className="event-item">
+                    <div
+                    key={e.id} 
+
+                    onClick={() => {setShowDialog(true), setEditingEvent(e);}} 
+                    className="event-item">
                         {
                             new Date(e.start).toLocaleTimeString([], {
                                 hour: '2-digit', minute: '2-digit'

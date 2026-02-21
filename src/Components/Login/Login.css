@@ -38,8 +38,8 @@
     width: 100%;
     padding: 12px;
     margin-top: 15px;
-    background-color: #0078d4;
-    color: white;
+    background-color: #2196f3;
+    color: #fff;
     border: none;
     border-radius: 8px;
     font-size: 1rem;
@@ -48,7 +48,6 @@
 }
 
 .LoginForm button:hover {
-    background-color: #005fa3;
     transform: translateY(-2px);
 }
 

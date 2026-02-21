@@ -1,7 +1,14 @@
 import { FaBars, FaPlus, FaCalendarAlt } from 'react-icons/fa';
 import './Sidebar.css';
 
-export default function Sidebar({ calendars, selectedCalendar, onSelect, onAdd, onShowLink, onDelete, onExport, onShowSettings, isOpen, toggleMenu, onLogout }) {
+export default function Sidebar({ calendars, selectedCalendar, onSelect, onAdd, onShowLink, onDelete, onExport, onShowSettings, isOpen, toggleMenu, onLogout, canRead, canWrite, canDelete }) {
+
+  //filter cals if user has read rights
+  const filteredCalendars = calendars.filter(cal => canRead(cal.id));
+
+  console.log('Sidebar render: calendars=', calendars, 'filteredCalendars=', filteredCalendars, 'selectedCalendar=', selectedCalendar);
+
+
   return (
     <div className={`sidebar ${isOpen ? 'open' : 'closed'}`}>
       <button className="menu-toggle" onClick={toggleMenu}>
@@ -16,7 +23,7 @@ export default function Sidebar({ calendars, selectedCalendar, onSelect, onAdd, 
       <hr />
 
       <ul className="calendar-list">
-        {calendars.map((cal) => (
+        {filteredCalendars.map((cal) => (
           <li
             key={cal.id}
             className={selectedCalendar?.id === cal.id ? 'active' : ''}
@@ -29,9 +36,9 @@ export default function Sidebar({ calendars, selectedCalendar, onSelect, onAdd, 
               className="export-btn"
               onClick={(e) => {
                 e.stopPropagation();
-                if (window.confirm(`Kalender "${cal.name}" wirklich exportieren?`)) {
+                // if (window.confirm(`Kalender "${cal.name}" wirklich exportieren?`)) {
                   onExport(cal.id);
-                }
+                // }
               }}
             >
               📤
@@ -47,29 +54,32 @@ export default function Sidebar({ calendars, selectedCalendar, onSelect, onAdd, 
               💾
             </div>
 
-            <div
-              className="settings-btn"
-              onClick={(e) => {
-                e.stopPropagation();
-                onShowSettings(cal.id);
-              }}
-            >
-              ⚙️
-            </div>
+            {canWrite(cal.id) && (
+              <div
+                className="settings-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onShowSettings(cal.id);
+                }}
+              >
+                ⚙️
+              </div>
+            )}
 
 
-            <div
-              className="delete-btn"
-              onClick={(e) => {
-                e.stopPropagation();
-                if (window.confirm(`Kalender "${cal.name}" wirklich löschen?`)) {
-                  onDelete(cal.id);
-                }
-              }}
-            >
-              🗑️
-            </div>
-
+            {canDelete(cal.id) && (
+              <div
+                className="delete-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (window.confirm(`Kalender "${cal.name}" wirklich löschen?`)) {
+                    onDelete(cal.id);
+                  }
+                }}
+              >
+                🗑️
+              </div>
+            )}
 
           </li>
         ))}
